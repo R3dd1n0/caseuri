@@ -492,10 +492,12 @@
       processar();
     });
 
-    // #enviar abre direto o envio; #convidados abre nas fotos dos convidados.
+    // #enviar abre direto o envio; #convidados abre nas fotos dos convidados;
+    // #jantar e #civil abrem direto naquele álbum de fotos oficiais.
     var h = location.hash;
     if (h === '#enviar') { abrirAlbum('convidados'); abrirEnvio(true); }
     else if (h === '#convidados') abrirAlbum('convidados');
+    else if (h === '#jantar' || h === '#civil') { oficialAtual = h.slice(1); abrirAlbum(); }
     else abrirAlbum();
   }
 
